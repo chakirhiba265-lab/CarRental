@@ -1,0 +1,43 @@
+﻿
+@model CarRental.Models.UtilisateurViewModel
+
+@{
+    ViewData["Title"] = "Modifier le rôle";
+}
+
+<div class="container mt-4">
+    <h2>Modifier le rôle d'un utilisateur</h2>
+
+    <div class="card p-3 mt-3">
+        <p><strong>Nom :</strong> @Model.Nom</p>
+        <p><strong>Prénom :</strong> @Model.Prenom</p>
+        <p><strong>Email :</strong> @Model.Email</p>
+
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Role" class="form-label">
+                    Nouveau rôle
+                </label>
+
+                <select asp-for="Role"
+                        asp-items="ViewBag.Roles"
+                        class="form-select">
+                </select>
+
+                <span asp-validation-for="Role" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Enregistrer
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Retour
+            </a>
+        </form>
+    </div>
+</div>

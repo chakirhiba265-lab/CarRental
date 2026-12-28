@@ -1,0 +1,55 @@
+﻿
+@model CarRental.Models.Client
+
+@{
+    ViewData["Title"] = "Modifier un client";
+}
+
+<div class="container mt-4">
+    <h2>Modifier un client</h2>
+
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Nom" class="form-label">Nom</label>
+            <input asp-for="Nom" class="form-control" />
+            <span asp-validation-for="Nom" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Prenom" class="form-label">Prénom</label>
+            <input asp-for="Prenom" class="form-control" />
+            <span asp-validation-for="Prenom" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Telephone" class="form-label">Téléphone</label>
+            <input asp-for="Telephone" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CIN" class="form-label">CIN</label>
+            <input asp-for="CIN" class="form-control" />
+            <span asp-validation-for="CIN" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Enregistrer les modifications
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Retour
+        </a>
+    </form>
+</div>

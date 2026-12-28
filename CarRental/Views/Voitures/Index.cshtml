@@ -1,0 +1,48 @@
+﻿
+@model IEnumerable<CarRental.Models.Voiture>
+
+@{
+    ViewData["Title"] = "Gestion des voitures";
+}
+
+<div class="container mt-4">
+    <h1>Gestion des voitures</h1>
+
+    <a asp-action="Create" class="btn btn-primary mb-3">
+        + Ajouter une voiture
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Marque</th>
+                <th>Modèle</th>
+                <th>Immatriculation</th>
+                <th>Année</th>
+                <th>Prix / jour</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var voiture in Model)
+        {
+            <tr>
+                <td>@voiture.Marque</td>
+                <td>@voiture.Modele</td>
+                <td>@voiture.Immatriculation</td>
+                <td>@voiture.Annee</td>
+                <td>@voiture.PrixParJour DH</td>
+                <td>@voiture.Statut</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@voiture.Id"
+                       class="btn btn-warning btn-sm">Modifier</a>
+
+                    <a asp-action="Delete" asp-route-id="@voiture.Id"
+                       class="btn btn-danger btn-sm">Supprimer</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

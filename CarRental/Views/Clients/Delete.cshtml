@@ -1,0 +1,32 @@
+﻿
+@model CarRental.Models.Client
+
+@{
+    ViewData["Title"] = "Supprimer un client";
+}
+
+<div class="container mt-4">
+    <h2>Supprimer un client</h2>
+
+    <p>Voulez-vous vraiment supprimer ce client ?</p>
+
+    <div class="card p-3 mb-3">
+        <p><strong>Nom :</strong> @Model.Nom</p>
+        <p><strong>Prénom :</strong> @Model.Prenom</p>
+        <p><strong>Téléphone :</strong> @Model.Telephone</p>
+        <p><strong>Email :</strong> @Model.Email</p>
+        <p><strong>CIN :</strong> @Model.CIN</p>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Confirmer la suppression
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Annuler
+        </a>
+    </form>
+</div>

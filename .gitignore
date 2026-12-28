@@ -1,0 +1,15 @@
+# Fichiers Visual Studio
+.vs/
+
+# Fichiers générés par .NET
+bin/
+obj/
+Debug/
+Release/
+
+# Fichiers personnels Visual Studio
+*.user
+*.suo
+
+# Configuration locale sensible
+appsettings.Development.jsonss
